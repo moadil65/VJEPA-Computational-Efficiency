@@ -1,0 +1,17 @@
+{
+  "kind": "real-video CPU software smoke, not action accuracy",
+  "tasks": 12,
+  "successful": 12,
+  "video_ids": [
+    "107322",
+    "29683",
+    "58375"
+  ],
+  "reserved_validation_used": false,
+  "encoder_median_s": {
+    "8": 0.9612936250005077,
+    "16": 2.661348249999719,
+    "32": 7.698541667000427,
+    "64": 27.059054874999674
+  }
+}

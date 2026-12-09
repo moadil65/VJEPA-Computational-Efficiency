@@ -1,0 +1,7 @@
+{
+  "mps_available": false,
+  "mps_built": true,
+  "torch": "2.15.0",
+  "automatic_cpu_fallback": false,
+  "observed_local": "2026-12-09T16:22:33+0500"
+}

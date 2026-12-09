@@ -1,0 +1,1366 @@
+{
+  "protocol": {
+    "title": "Impact of Reduced Frame Budgets on V-JEPA's Temporal Action Recognition Performance",
+    "dataset": "Something-Something V2",
+    "seed": 42,
+    "classes": [
+      {
+        "label": 0,
+        "official_label": 93,
+        "template": "Pushing something from left to right",
+        "contrast": "horizontal direction"
+      },
+      {
+        "label": 1,
+        "official_label": 94,
+        "template": "Pushing something from right to left",
+        "contrast": "horizontal direction"
+      },
+      {
+        "label": 2,
+        "official_label": 45,
+        "template": "Moving something up",
+        "contrast": "vertical direction"
+      },
+      {
+        "label": 3,
+        "official_label": 43,
+        "template": "Moving something down",
+        "contrast": "vertical direction"
+      },
+      {
+        "label": 4,
+        "official_label": 27,
+        "template": "Lifting something up completely without letting it drop down",
+        "contrast": "lift then hold versus lift then release"
+      },
+      {
+        "label": 5,
+        "official_label": 28,
+        "template": "Lifting something up completely, then letting it drop down",
+        "contrast": "lift then hold versus lift then release"
+      }
+    ],
+    "train_per_class": 10,
+    "validation_per_class": 5,
+    "frame_budgets": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "sampling": "numpy.linspace(0, decoded_frame_count - 1, budget, dtype=int64); inclusive endpoints; floor to integer",
+    "short_video_policy": "Keep every selected video. Apply the same inclusive uniform-index rule independently at each budget; indices repeat deterministically when decoded_frame_count < budget. Log all indices and repeated-frame counts. Never pad all budgets to a shared 64-frame sequence.",
+    "encoder": "official V-JEPA 2.1 ViT-B/16 EMA encoder",
+    "resolution": 384,
+    "dtype": "float32",
+    "pooling": "CPU float32 mean of last normalized space-time token features, as in Phase 1",
+    "batch_size": 1,
+    "cpu_threads": 4,
+    "mps_fallback": false,
+    "probe": {
+      "type": "multinomial linear softmax classifier",
+      "standardization": "Fit normalization only on each fitting fold; final normalization uses 60 training examples only.",
+      "objective": "mean cross entropy + (lambda/2) * sum(weight**2); intercept unpenalized",
+      "lambda_grid": [
+        0.0001,
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ],
+      "inner_folds": 5,
+      "selection": "Mean stratified inner-CV top-1 accuracy; ties prefer the larger lambda. Separate lambda chosen per budget using the same grid and fixed fold assignments.",
+      "optimizer": "CPU float64 LBFGS, strong_wolfe line search, zero initialization",
+      "max_iter": 300,
+      "tolerance_grad": 1e-08,
+      "tolerance_change": 1e-10,
+      "final_evaluation": "30 pilot-validation examples (5/class), after all four probes are selected and frozen; no final-set tuning",
+      "fold_sizes": {
+        "fit_total": 48,
+        "holdout_total": 12,
+        "fit_per_class": 8,
+        "holdout_per_class": 2
+      }
+    },
+    "analysis": {
+      "baseline_frames": 64,
+      "accuracy_loss": "accuracy(64) - accuracy(budget), in percentage points; retain negative values",
+      "bootstrap_replicates": 5000,
+      "bootstrap": "Paired and stratified by validation class; same resampled video IDs across budgets, seed 42",
+      "failure_contrasts": "Compare per-video predictions across budgets. Review clips correct at 64 but wrong at lower budgets. Report timestamp gaps/repeats without treating them as proof an event was missed.",
+      "scope": "Exploratory 90-video nested pilot; 30 validation examples; unused validation reserved for later confirmation. No proposed sampling method."
+    },
+    "experiment": "Phase 2A",
+    "expected_videos": 90,
+    "expected_embeddings": 360,
+    "device": "mps",
+    "selection": "Nested uniform sample without replacement from the frozen Phase 2 subset; seed 42; numeric ID order; class then train/validation order",
+    "confirmation_policy": "Unused 90 official-validation IDs are reserved: no pilot embedding extraction, predictions, metrics, qualitative review or sampling-algorithm development uses their outcomes."
+  },
+  "protocol_sha256": "7caeb6df3912ecdb11e0bd4dffda3997d4452cacb04cdbf6be127c8113028c81",
+  "parent_subset_sha256": "c72f9341ba24b01e60164806d892374bd93ca0c08fd149e5b59965687a54efb2",
+  "parent_audit_sha256": "0ba17de88c007638ed3238d5e5e5bcb3b36b8c30dddbca93828e340f7cab286b",
+  "videos": [
+    {
+      "video_id": "80694",
+      "split": "validation",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving magnet down",
+      "placeholders": [
+        "magnet"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/80694.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "15783",
+      "split": "validation",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing apple from left to right",
+      "placeholders": [
+        "apple"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/15783.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "36379",
+      "split": "validation",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving scissors up",
+      "placeholders": [
+        "scissors"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/36379.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "9165",
+      "split": "train",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing color pencils from left to right",
+      "placeholders": [
+        "color pencils"
+      ],
+      "inner_fold": 4,
+      "video_path": "data/ssv2/videos/9165.webm",
+      "parent_inner_fold": 3
+    },
+    {
+      "video_id": "90272",
+      "split": "validation",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting cup up completely without letting it drop down",
+      "placeholders": [
+        "cup"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/90272.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "19109",
+      "split": "train",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting key up completely without letting it drop down",
+      "placeholders": [
+        "key"
+      ],
+      "inner_fold": 3,
+      "video_path": "data/ssv2/videos/19109.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "210653",
+      "split": "train",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing sculp from right to left",
+      "placeholders": [
+        "sculp"
+      ],
+      "inner_fold": 4,
+      "video_path": "data/ssv2/videos/210653.webm",
+      "parent_inner_fold": 2
+    },
+    {
+      "video_id": "143265",
+      "split": "validation",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing green water bottle from right to left",
+      "placeholders": [
+        "green water bottle"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/143265.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "173460",
+      "split": "validation",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving bottle up",
+      "placeholders": [
+        "bottle"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/173460.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "40221",
+      "split": "train",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving key up",
+      "placeholders": [
+        "key"
+      ],
+      "inner_fold": 3,
+      "video_path": "data/ssv2/videos/40221.webm",
+      "parent_inner_fold": 1
+    },
+    {
+      "video_id": "201286",
+      "split": "train",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving color pencils down",
+      "placeholders": [
+        "color pencils"
+      ],
+      "inner_fold": 0,
+      "video_path": "data/ssv2/videos/201286.webm",
+      "parent_inner_fold": 3
+    },
+    {
+      "video_id": "141627",
+      "split": "train",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving scissors down",
+      "placeholders": [
+        "scissors"
+      ],
+      "inner_fold": 1,
+      "video_path": "data/ssv2/videos/141627.webm",
+      "parent_inner_fold": 2
+    },
+    {
+      "video_id": "211667",
+      "split": "train",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting eraser up completely without letting it drop down",
+      "placeholders": [
+        "eraser"
+      ],
+      "inner_fold": 1,
+      "video_path": "data/ssv2/videos/211667.webm",
+      "parent_inner_fold": 1
+    },
+    {
+      "video_id": "90019",
+      "split": "train",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing book from right to left",
+      "placeholders": [
+        "book"
+      ],
+      "inner_fold": 3,
+      "video_path": "data/ssv2/videos/90019.webm",
+      "parent_inner_fold": 3
+    },
+    {
+      "video_id": "149505",
+      "split": "validation",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving compass with pencil down",
+      "placeholders": [
+        "compass with pencil"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/149505.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "80240",
+      "split": "validation",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving book down",
+      "placeholders": [
+        "book"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/80240.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "218817",
+      "split": "train",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting book up completely without letting it drop down",
+      "placeholders": [
+        "book"
+      ],
+      "inner_fold": 2,
+      "video_path": "data/ssv2/videos/218817.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "124924",
+      "split": "validation",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting a box up completely without letting it drop down",
+      "placeholders": [
+        "a box"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/124924.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "20259",
+      "split": "train",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving a cello tape down",
+      "placeholders": [
+        "a cello tape"
+      ],
+      "inner_fold": 3,
+      "video_path": "data/ssv2/videos/20259.webm",
+      "parent_inner_fold": 3
+    },
+    {
+      "video_id": "22863",
+      "split": "validation",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving a mobile down",
+      "placeholders": [
+        "a mobile"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/22863.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "56724",
+      "split": "train",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving color pencils down",
+      "placeholders": [
+        "color pencils"
+      ],
+      "inner_fold": 4,
+      "video_path": "data/ssv2/videos/56724.webm",
+      "parent_inner_fold": 0
+    },
+    {
+      "video_id": "130952",
+      "split": "validation",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting box up completely, then letting it drop down",
+      "placeholders": [
+        "box"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/130952.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "139188",
+      "split": "train",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting toothpaste up completely, then letting it drop down",
+      "placeholders": [
+        "toothpaste"
+      ],
+      "inner_fold": 1,
+      "video_path": "data/ssv2/videos/139188.webm",
+      "parent_inner_fold": 3
+    },
+    {
+      "video_id": "122925",
+      "split": "train",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting wire cutter tool up completely without letting it drop down",
+      "placeholders": [
+        "wire cutter tool"
+      ],
+      "inner_fold": 0,
+      "video_path": "data/ssv2/videos/122925.webm",
+      "parent_inner_fold": 1
+    },
+    {
+      "video_id": "137742",
+      "split": "train",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving color pencils up",
+      "placeholders": [
+        "color pencils"
+      ],
+      "inner_fold": 0,
+      "video_path": "data/ssv2/videos/137742.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "157139",
+      "split": "train",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing magic cube from left to right",
+      "placeholders": [
+        "magic cube"
+      ],
+      "inner_fold": 3,
+      "video_path": "data/ssv2/videos/157139.webm",
+      "parent_inner_fold": 3
+    },
+    {
+      "video_id": "106550",
+      "split": "train",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving highlighter up",
+      "placeholders": [
+        "highlighter"
+      ],
+      "inner_fold": 1,
+      "video_path": "data/ssv2/videos/106550.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "120800",
+      "split": "validation",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting a spoon up completely without letting it drop down",
+      "placeholders": [
+        "a spoon"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/120800.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "120412",
+      "split": "train",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving black pencil up",
+      "placeholders": [
+        "black pencil"
+      ],
+      "inner_fold": 2,
+      "video_path": "data/ssv2/videos/120412.webm",
+      "parent_inner_fold": 1
+    },
+    {
+      "video_id": "143762",
+      "split": "validation",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving baby toy up",
+      "placeholders": [
+        "baby toy"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/143762.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "53870",
+      "split": "train",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting sock up completely without letting it drop down",
+      "placeholders": [
+        "sock"
+      ],
+      "inner_fold": 4,
+      "video_path": "data/ssv2/videos/53870.webm",
+      "parent_inner_fold": 0
+    },
+    {
+      "video_id": "204753",
+      "split": "validation",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving phone up",
+      "placeholders": [
+        "phone"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/204753.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "131338",
+      "split": "train",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving yogurt up",
+      "placeholders": [
+        "yogurt"
+      ],
+      "inner_fold": 4,
+      "video_path": "data/ssv2/videos/131338.webm",
+      "parent_inner_fold": 0
+    },
+    {
+      "video_id": "31921",
+      "split": "validation",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting a book up completely, then letting it drop down",
+      "placeholders": [
+        "a book"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/31921.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "101282",
+      "split": "train",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving plastic tub down",
+      "placeholders": [
+        "plastic tub"
+      ],
+      "inner_fold": 0,
+      "video_path": "data/ssv2/videos/101282.webm",
+      "parent_inner_fold": 3
+    },
+    {
+      "video_id": "13643",
+      "split": "train",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting crayon up completely, then letting it drop down",
+      "placeholders": [
+        "crayon"
+      ],
+      "inner_fold": 3,
+      "video_path": "data/ssv2/videos/13643.webm",
+      "parent_inner_fold": 3
+    },
+    {
+      "video_id": "85527",
+      "split": "validation",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing box from left to right",
+      "placeholders": [
+        "box"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/85527.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "181039",
+      "split": "train",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving a comb up",
+      "placeholders": [
+        "a comb"
+      ],
+      "inner_fold": 4,
+      "video_path": "data/ssv2/videos/181039.webm",
+      "parent_inner_fold": 0
+    },
+    {
+      "video_id": "69686",
+      "split": "train",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing paper from right to left",
+      "placeholders": [
+        "paper"
+      ],
+      "inner_fold": 0,
+      "video_path": "data/ssv2/videos/69686.webm",
+      "parent_inner_fold": 1
+    },
+    {
+      "video_id": "152152",
+      "split": "train",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing color pencils from right to left",
+      "placeholders": [
+        "color pencils"
+      ],
+      "inner_fold": 1,
+      "video_path": "data/ssv2/videos/152152.webm",
+      "parent_inner_fold": 1
+    },
+    {
+      "video_id": "94065",
+      "split": "train",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting headphones up completely without letting it drop down",
+      "placeholders": [
+        "headphones"
+      ],
+      "inner_fold": 3,
+      "video_path": "data/ssv2/videos/94065.webm",
+      "parent_inner_fold": 0
+    },
+    {
+      "video_id": "74636",
+      "split": "train",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting a wallet up completely without letting it drop down",
+      "placeholders": [
+        "a wallet"
+      ],
+      "inner_fold": 0,
+      "video_path": "data/ssv2/videos/74636.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "71922",
+      "split": "train",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving otg usb down",
+      "placeholders": [
+        "otg usb"
+      ],
+      "inner_fold": 2,
+      "video_path": "data/ssv2/videos/71922.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "29683",
+      "split": "train",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing an astray from left to right",
+      "placeholders": [
+        "an astray"
+      ],
+      "inner_fold": 0,
+      "video_path": "data/ssv2/videos/29683.webm",
+      "parent_inner_fold": 2
+    },
+    {
+      "video_id": "212420",
+      "split": "train",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving mobile phone screen up",
+      "placeholders": [
+        "mobile phone screen"
+      ],
+      "inner_fold": 0,
+      "video_path": "data/ssv2/videos/212420.webm",
+      "parent_inner_fold": 2
+    },
+    {
+      "video_id": "78061",
+      "split": "validation",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting something up completely without letting it drop down",
+      "placeholders": [
+        "something"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/78061.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "73365",
+      "split": "train",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing rubik's cube from left to right",
+      "placeholders": [
+        "rubik's cube"
+      ],
+      "inner_fold": 2,
+      "video_path": "data/ssv2/videos/73365.webm",
+      "parent_inner_fold": 2
+    },
+    {
+      "video_id": "76739",
+      "split": "train",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing cup from right to left",
+      "placeholders": [
+        "cup"
+      ],
+      "inner_fold": 1,
+      "video_path": "data/ssv2/videos/76739.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "26545",
+      "split": "train",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving fish pot up",
+      "placeholders": [
+        "fish pot"
+      ],
+      "inner_fold": 3,
+      "video_path": "data/ssv2/videos/26545.webm",
+      "parent_inner_fold": 3
+    },
+    {
+      "video_id": "27746",
+      "split": "train",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving pen down",
+      "placeholders": [
+        "pen"
+      ],
+      "inner_fold": 2,
+      "video_path": "data/ssv2/videos/27746.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "14772",
+      "split": "train",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing color pencils from right to left",
+      "placeholders": [
+        "color pencils"
+      ],
+      "inner_fold": 0,
+      "video_path": "data/ssv2/videos/14772.webm",
+      "parent_inner_fold": 2
+    },
+    {
+      "video_id": "114344",
+      "split": "train",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting small plate up completely, then letting it drop down",
+      "placeholders": [
+        "small plate"
+      ],
+      "inner_fold": 0,
+      "video_path": "data/ssv2/videos/114344.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "125511",
+      "split": "train",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing oil from right to left",
+      "placeholders": [
+        "oil"
+      ],
+      "inner_fold": 4,
+      "video_path": "data/ssv2/videos/125511.webm",
+      "parent_inner_fold": 0
+    },
+    {
+      "video_id": "36574",
+      "split": "train",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing tv remote from left to right",
+      "placeholders": [
+        "tv remote"
+      ],
+      "inner_fold": 4,
+      "video_path": "data/ssv2/videos/36574.webm",
+      "parent_inner_fold": 3
+    },
+    {
+      "video_id": "31244",
+      "split": "train",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing phone from left to right",
+      "placeholders": [
+        "phone"
+      ],
+      "inner_fold": 0,
+      "video_path": "data/ssv2/videos/31244.webm",
+      "parent_inner_fold": 1
+    },
+    {
+      "video_id": "124716",
+      "split": "train",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting crayon up completely without letting it drop down",
+      "placeholders": [
+        "crayon"
+      ],
+      "inner_fold": 2,
+      "video_path": "data/ssv2/videos/124716.webm",
+      "parent_inner_fold": 0
+    },
+    {
+      "video_id": "202061",
+      "split": "train",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving shoe down",
+      "placeholders": [
+        "shoe"
+      ],
+      "inner_fold": 1,
+      "video_path": "data/ssv2/videos/202061.webm",
+      "parent_inner_fold": 0
+    },
+    {
+      "video_id": "64221",
+      "split": "train",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting tape up completely, then letting it drop down",
+      "placeholders": [
+        "tape"
+      ],
+      "inner_fold": 4,
+      "video_path": "data/ssv2/videos/64221.webm",
+      "parent_inner_fold": 0
+    },
+    {
+      "video_id": "215269",
+      "split": "train",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing flasdisk from left to right",
+      "placeholders": [
+        "flasdisk"
+      ],
+      "inner_fold": 1,
+      "video_path": "data/ssv2/videos/215269.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "205752",
+      "split": "train",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting a pen up completely, then letting it drop down",
+      "placeholders": [
+        "a pen"
+      ],
+      "inner_fold": 2,
+      "video_path": "data/ssv2/videos/205752.webm",
+      "parent_inner_fold": 0
+    },
+    {
+      "video_id": "97782",
+      "split": "train",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing eraser from right to left",
+      "placeholders": [
+        "eraser"
+      ],
+      "inner_fold": 3,
+      "video_path": "data/ssv2/videos/97782.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "112472",
+      "split": "validation",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting a compact disk up completely without letting it drop down",
+      "placeholders": [
+        "a compact disk"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/112472.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "36097",
+      "split": "validation",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving a glass of water up",
+      "placeholders": [
+        "a glass of water"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/36097.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "177924",
+      "split": "train",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing a paper cup from right to left",
+      "placeholders": [
+        "a paper cup"
+      ],
+      "inner_fold": 2,
+      "video_path": "data/ssv2/videos/177924.webm",
+      "parent_inner_fold": 0
+    },
+    {
+      "video_id": "33540",
+      "split": "train",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing box from left to right",
+      "placeholders": [
+        "box"
+      ],
+      "inner_fold": 3,
+      "video_path": "data/ssv2/videos/33540.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "120828",
+      "split": "validation",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting figurine up completely, then letting it drop down",
+      "placeholders": [
+        "figurine"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/120828.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "129545",
+      "split": "validation",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving yellow hairband down",
+      "placeholders": [
+        "yellow hairband"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/129545.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "16949",
+      "split": "train",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting a bottle up completely, then letting it drop down",
+      "placeholders": [
+        "a bottle"
+      ],
+      "inner_fold": 1,
+      "video_path": "data/ssv2/videos/16949.webm",
+      "parent_inner_fold": 2
+    },
+    {
+      "video_id": "211709",
+      "split": "train",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving a coffee down",
+      "placeholders": [
+        "a coffee"
+      ],
+      "inner_fold": 4,
+      "video_path": "data/ssv2/videos/211709.webm",
+      "parent_inner_fold": 1
+    },
+    {
+      "video_id": "57802",
+      "split": "validation",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting a stick up completely, then letting it drop down",
+      "placeholders": [
+        "a stick"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/57802.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "177883",
+      "split": "validation",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing keys from right to left",
+      "placeholders": [
+        "keys"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/177883.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "69338",
+      "split": "train",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting a pair of glasses up completely, then letting it drop down",
+      "placeholders": [
+        "a pair of glasses"
+      ],
+      "inner_fold": 3,
+      "video_path": "data/ssv2/videos/69338.webm",
+      "parent_inner_fold": 3
+    },
+    {
+      "video_id": "63666",
+      "split": "train",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting ladle up completely without letting it drop down",
+      "placeholders": [
+        "ladle"
+      ],
+      "inner_fold": 1,
+      "video_path": "data/ssv2/videos/63666.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "65413",
+      "split": "validation",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing plushie from right to left",
+      "placeholders": [
+        "plushie"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/65413.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "80326",
+      "split": "validation",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing case from right to left",
+      "placeholders": [
+        "case"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/80326.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "86728",
+      "split": "train",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting bottle up completely, then letting it drop down",
+      "placeholders": [
+        "bottle"
+      ],
+      "inner_fold": 4,
+      "video_path": "data/ssv2/videos/86728.webm",
+      "parent_inner_fold": 2
+    },
+    {
+      "video_id": "129272",
+      "split": "validation",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting plastic package up completely, then letting it drop down",
+      "placeholders": [
+        "plastic package"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/129272.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "69558",
+      "split": "train",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing iron from left to right",
+      "placeholders": [
+        "iron"
+      ],
+      "inner_fold": 2,
+      "video_path": "data/ssv2/videos/69558.webm",
+      "parent_inner_fold": 0
+    },
+    {
+      "video_id": "188847",
+      "split": "train",
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "caption": "moving a slipper down",
+      "placeholders": [
+        "a slipper"
+      ],
+      "inner_fold": 3,
+      "video_path": "data/ssv2/videos/188847.webm",
+      "parent_inner_fold": 3
+    },
+    {
+      "video_id": "15531",
+      "split": "train",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting seal pad up completely, then letting it drop down",
+      "placeholders": [
+        "seal pad"
+      ],
+      "inner_fold": 0,
+      "video_path": "data/ssv2/videos/15531.webm",
+      "parent_inner_fold": 1
+    },
+    {
+      "video_id": "24489",
+      "split": "validation",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing flowers from left to right",
+      "placeholders": [
+        "flowers"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/24489.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "19912",
+      "split": "train",
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "caption": "lifting pencil up completely without letting it drop down",
+      "placeholders": [
+        "pencil"
+      ],
+      "inner_fold": 4,
+      "video_path": "data/ssv2/videos/19912.webm",
+      "parent_inner_fold": 4
+    },
+    {
+      "video_id": "87247",
+      "split": "validation",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing shoe from left to right",
+      "placeholders": [
+        "shoe"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/87247.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "208763",
+      "split": "train",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing ruller from right to left",
+      "placeholders": [
+        "ruller"
+      ],
+      "inner_fold": 2,
+      "video_path": "data/ssv2/videos/208763.webm",
+      "parent_inner_fold": 1
+    },
+    {
+      "video_id": "55799",
+      "split": "validation",
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "caption": "pushing remote control from right to left",
+      "placeholders": [
+        "remote control"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/55799.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "41404",
+      "split": "train",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving pumpkin up",
+      "placeholders": [
+        "pumpkin"
+      ],
+      "inner_fold": 2,
+      "video_path": "data/ssv2/videos/41404.webm",
+      "parent_inner_fold": 1
+    },
+    {
+      "video_id": "129681",
+      "split": "train",
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "caption": "moving a magazine up",
+      "placeholders": [
+        "a magazine"
+      ],
+      "inner_fold": 1,
+      "video_path": "data/ssv2/videos/129681.webm",
+      "parent_inner_fold": 3
+    },
+    {
+      "video_id": "70165",
+      "split": "train",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing washing soap bar from left to right",
+      "placeholders": [
+        "washing soap bar"
+      ],
+      "inner_fold": 1,
+      "video_path": "data/ssv2/videos/70165.webm",
+      "parent_inner_fold": 1
+    },
+    {
+      "video_id": "219673",
+      "split": "validation",
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "caption": "pushing punching machine from left to right",
+      "placeholders": [
+        "punching machine"
+      ],
+      "inner_fold": null,
+      "video_path": "data/ssv2/videos/219673.webm",
+      "parent_inner_fold": null
+    },
+    {
+      "video_id": "16211",
+      "split": "train",
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "caption": "lifting notebook up completely, then letting it drop down",
+      "placeholders": [
+        "notebook"
+      ],
+      "inner_fold": 2,
+      "video_path": "data/ssv2/videos/16211.webm",
+      "parent_inner_fold": 0
+    }
+  ]
+}

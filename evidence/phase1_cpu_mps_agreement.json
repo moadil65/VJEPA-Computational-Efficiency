@@ -1,0 +1,22 @@
+[
+  {
+    "frames": 8,
+    "cosine_similarity": 0.9999999999993264,
+    "max_abs_difference": 4.76837158203125e-06
+  },
+  {
+    "frames": 16,
+    "cosine_similarity": 0.9999999999994904,
+    "max_abs_difference": 5.7220458984375e-06
+  },
+  {
+    "frames": 32,
+    "cosine_similarity": 0.9999999999993975,
+    "max_abs_difference": 5.0067901611328125e-06
+  },
+  {
+    "frames": 64,
+    "cosine_similarity": 0.9999999999984853,
+    "max_abs_difference": 1.3113021850585938e-05
+  }
+]

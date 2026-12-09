@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "tests_run": 9,
+  "failures": 0,
+  "errors": 0,
+  "research_results_produced": false,
+  "synthetic_fixture_scores": "Temporary software checks only; not retained as pilot results",
+  "test_code_sha256": "a132a9c1ab5e3ae5163eed96cb488cf3b8a00632404f3ce8fd2204e337c60e97",
+  "implementation_sha256": {
+    "scripts/phase2a_analyze.py": "fa3929d323aeaa99420ab1ac259f94efb37541d6d66750f00bf2cc2e496e3a3b",
+    "scripts/phase2a_common.py": "ba74aea236e9ae788186f83f9001c4509aaa99c8beee065eed10194d08f5eea2",
+    "scripts/phase2a_evaluate.py": "0d0b0e072721f44c75046405bcd2930427dd7066bb333140439b88e15787627d",
+    "scripts/phase2a_extract.py": "9213569bdc829d5f0b7fe9e062bbec73dfe2e66f148d1f31a3625c05f18d515b",
+    "scripts/phase2a_prepare.py": "0cd6deaaf123fd9e12be18100f00ca5d1520c2a0e6587991ce5d33f30ae26e35",
+    "scripts/phase2a_report.py": "007afa2f870cfea043440001d3e291cd4d10a85b14e359e22ef024ab30dfa9d3",
+    "scripts/phase2a_run.py": "50700ca7d962d0e8980661513408018187a5950fe09bbc611373bd15e051ef8d",
+    "scripts/vjepa_common.py": "d99ce20762d3060c819b6b957838e9db49ed93f551cf7f4b41013f43d2626c09",
+    "scripts/phase2_prepare.py": "ab7b94e531cb8179d2ad230e6ceda00a1fbb53ece9c89bbedc00a84b53c60a50",
+    "scripts/phase2_extract.py": "478e0c15646b273a880b603da3813abad26159492b6b068ad87b7c8fc3a8a184",
+    "scripts/phase2_probes.py": "47018ba8c3dd252daddc1905fa5a9c9dbaa970c034f18cc74d3872965ec35d09",
+    "scripts/phase2_analyze.py": "c5bdb8356e4b6b4ce401e7648015013aefd307064d1d6cc3bf04f6cd8959beb5"
+  }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "file": "20bn-something-something-v2-00",
+    "bytes": 1000000000,
+    "sha256": "df05cdf88f3c6801ee2afcaa0869996eba86aa7b432633bc98d442d69fc18a0a",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-01",
+    "bytes": 1000000000,
+    "sha256": "ebf3ef54d2fe70cbfeb1cf1bc157eca994c735623d5e94e6d9fb724b288c060e",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-02",
+    "bytes": 1000000000,
+    "sha256": "eca075e00aad50ed0ab23d632faff874bf4e96721caff2bec1c94be4662ba9d4",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-03",
+    "bytes": 1000000000,
+    "sha256": "c2aa754aa7f77cd27664e04f9d6c18eaca0ffe8e59372e42ceb6c63194825717",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-04",
+    "bytes": 1000000000,
+    "sha256": "a49abeaeb772154b1701a4e08ef1fd4f68cad33ed621363fed22b0a1b8f5db6d",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-05",
+    "bytes": 1000000000,
+    "sha256": "e23ec013844d670f987ba659bc4df0d8ff4e94619e92f0a738902d74fdbbd134",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-06",
+    "bytes": 1000000000,
+    "sha256": "8978f686c32223670d87495e2a1ddd6c68a509f96025c1efd15cf3177e66b5cd",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-07",
+    "bytes": 1000000000,
+    "sha256": "c87e02e848619e2f649b982829f185b3fbb4fe7a3d00499f6d18b2f6cc4d1d14",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-08",
+    "bytes": 1000000000,
+    "sha256": "f5daa981a47d88cc3c175b802cced758b1152c59f939ef4269128945c9d8019c",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-09",
+    "bytes": 1000000000,
+    "sha256": "7b22194e9822fe7d334876fac0fdb181ff641e02e1cd3435c07403d56188c935",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-10",
+    "bytes": 1000000000,
+    "sha256": "a9c3c754cf372c0d8a17429fe1072e805824f9bbf9da7b11b726246a41523307",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-11",
+    "bytes": 1000000000,
+    "sha256": "e90dca19b8c0f7c528b21863fb980ad1fa80503fa8751006ce108603f3cfed0c",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-12",
+    "bytes": 1000000000,
+    "sha256": "4760e45e36b97a35ae07dfb1fde40d0d08b52b8b2aafe38c80ed565e3007fc44",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-13",
+    "bytes": 1000000000,
+    "sha256": "ba9d3ab80bb4cf294944b910ba7f9303bc3affe583e505a5689a55fe16842c92",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-14",
+    "bytes": 1000000000,
+    "sha256": "8215d7f1f9f5071683efae5734af8b9ad21216e44de3157a40fb8d2b0345713f",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-15",
+    "bytes": 1000000000,
+    "sha256": "efeef5e703dabb1571cca1a1afa44ac538c17f21a19c823268bf409741bc6164",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-16",
+    "bytes": 1000000000,
+    "sha256": "ecc2093dd0827d2aeab0776293c6a1f3757983e6456ecc9809733503bbde14ed",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-17",
+    "bytes": 1000000000,
+    "sha256": "c97d33deb8c76838679e0cf8cb0ef0c5465dff6dcee88cf9aade5c949a3c34ce",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-18",
+    "bytes": 1000000000,
+    "sha256": "25c20929bcb3fa4a8e974b9c6b2428c5d8ff3165672906af68ebfd3948e9f604",
+    "valid": true
+  },
+  {
+    "file": "20bn-something-something-v2-19",
+    "bytes": 444975475,
+    "sha256": "31a2b5eea3881f30d392680b07ab34a8f48ba033f4a899dd050c46fde3e0ba2a",
+    "valid": true
+  }
+]

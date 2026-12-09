@@ -1,0 +1,13 @@
+{
+  "selected": 90,
+  "training": 60,
+  "validation": 30,
+  "reserved_validation": 90,
+  "nested_parent_membership": true,
+  "five_folds_balanced": true,
+  "media_matches_parent": true,
+  "original_files": {
+    "protected_files": 734,
+    "unchanged": true
+  }
+}

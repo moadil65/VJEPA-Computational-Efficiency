@@ -1,0 +1,221 @@
+{
+  "source_sha256": "24f9b0ef985b7be1d6a502660da775a07a1169d6cd24ca2cda252536094ca138",
+  "recorded_local": "2026-12-09T14:56:22+0500",
+  "checkpoint_sha256": "848a77c33cc9e6649ed2119c9bea1e2c569bcdab9539ff3e7c02ccc2959ddf4d",
+  "video_sha256": "0741875fcd100110245d9326109ec68ea3bbc45e7b318c9a89d5665823eb2bfa",
+  "upstream_commit": "204698b45b3712590f06245fbfba32d3be539812",
+  "measurements": [
+    {
+      "device": "mps",
+      "frames": 8,
+      "status": "success",
+      "dtype": "float32",
+      "batch_size": 1,
+      "resolution": [
+        384,
+        384
+      ],
+      "torch_version": "2.15.0",
+      "threads": 4,
+      "mps_built": true,
+      "mps_available": true,
+      "mps_fallback": "0",
+      "decoded_frames": 150,
+      "source_fps": 15.0,
+      "source_size": [
+        480,
+        270
+      ],
+      "checkpoint_key": "ema_encoder",
+      "strict_load": true,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "parameters": 86833152,
+      "first_forward_s": 1.5557628329997897,
+      "warm_forward_s": [
+        0.3802715420001732,
+        0.37362879100010105,
+        0.3734260000001086
+      ],
+      "median_forward_s": 0.37362879100010105,
+      "min_forward_s": 0.3734260000001086,
+      "max_forward_s": 0.3802715420001732,
+      "sampled_inference_peak": {
+        "rss_bytes": 748896256,
+        "mps_allocated_bytes": 451665920,
+        "mps_driver_bytes": 1485537280
+      },
+      "process_peak_rss_bytes": 1094877184,
+      "token_shape": [
+        1,
+        2304,
+        768
+      ],
+      "pooled_shape": [
+        1,
+        768
+      ],
+      "embeddings_finite": true,
+      "pooled_l2_norm": 23.948410034179688
+    },
+    {
+      "device": "mps",
+      "frames": 16,
+      "status": "success",
+      "dtype": "float32",
+      "batch_size": 1,
+      "resolution": [
+        384,
+        384
+      ],
+      "torch_version": "2.15.0",
+      "threads": 4,
+      "mps_built": true,
+      "mps_available": true,
+      "mps_fallback": "0",
+      "decoded_frames": 150,
+      "source_fps": 15.0,
+      "source_size": [
+        480,
+        270
+      ],
+      "checkpoint_key": "ema_encoder",
+      "strict_load": true,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "parameters": 86833152,
+      "first_forward_s": 1.0738916670002254,
+      "warm_forward_s": [
+        0.9685395000001336,
+        0.9675546670000585,
+        0.9669468330002928
+      ],
+      "median_forward_s": 0.9675546670000585,
+      "min_forward_s": 0.9669468330002928,
+      "max_forward_s": 0.9685395000001336,
+      "sampled_inference_peak": {
+        "rss_bytes": 403243008,
+        "mps_allocated_bytes": 494594304,
+        "mps_driver_bytes": 1451999232
+      },
+      "process_peak_rss_bytes": 1218035712,
+      "token_shape": [
+        1,
+        4608,
+        768
+      ],
+      "pooled_shape": [
+        1,
+        768
+      ],
+      "embeddings_finite": true,
+      "pooled_l2_norm": 24.010120391845703
+    },
+    {
+      "device": "mps",
+      "frames": 32,
+      "status": "success",
+      "dtype": "float32",
+      "batch_size": 1,
+      "resolution": [
+        384,
+        384
+      ],
+      "torch_version": "2.15.0",
+      "threads": 4,
+      "mps_built": true,
+      "mps_available": true,
+      "mps_fallback": "0",
+      "decoded_frames": 150,
+      "source_fps": 15.0,
+      "source_size": [
+        480,
+        270
+      ],
+      "checkpoint_key": "ema_encoder",
+      "strict_load": true,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "parameters": 86833152,
+      "first_forward_s": 3.2683320000001004,
+      "warm_forward_s": [
+        2.80935774999989,
+        2.8086477080000805,
+        2.8232645829998546
+      ],
+      "median_forward_s": 2.80935774999989,
+      "min_forward_s": 2.8086477080000805,
+      "max_forward_s": 2.8232645829998546,
+      "sampled_inference_peak": {
+        "rss_bytes": 375259136,
+        "mps_allocated_bytes": 661565440,
+        "mps_driver_bytes": 1451999232
+      },
+      "process_peak_rss_bytes": 1354514432,
+      "token_shape": [
+        1,
+        9216,
+        768
+      ],
+      "pooled_shape": [
+        1,
+        768
+      ],
+      "embeddings_finite": true,
+      "pooled_l2_norm": 24.037527084350586
+    },
+    {
+      "device": "mps",
+      "frames": 64,
+      "status": "success",
+      "dtype": "float32",
+      "batch_size": 1,
+      "resolution": [
+        384,
+        384
+      ],
+      "torch_version": "2.15.0",
+      "threads": 4,
+      "mps_built": true,
+      "mps_available": true,
+      "mps_fallback": "0",
+      "decoded_frames": 150,
+      "source_fps": 15.0,
+      "source_size": [
+        480,
+        270
+      ],
+      "checkpoint_key": "ema_encoder",
+      "strict_load": true,
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "parameters": 86833152,
+      "first_forward_s": 9.328974041000038,
+      "warm_forward_s": [
+        9.159697541999776,
+        9.14293195800019,
+        9.132261292000294
+      ],
+      "median_forward_s": 9.14293195800019,
+      "min_forward_s": 9.132261292000294,
+      "max_forward_s": 9.159697541999776,
+      "sampled_inference_peak": {
+        "rss_bytes": 394936320,
+        "mps_allocated_bytes": 974905344,
+        "mps_driver_bytes": 2525741056
+      },
+      "process_peak_rss_bytes": 1625997312,
+      "token_shape": [
+        1,
+        18432,
+        768
+      ],
+      "pooled_shape": [
+        1,
+        768
+      ],
+      "embeddings_finite": true,
+      "pooled_l2_norm": 24.3262939453125
+    }
+  ]
+}

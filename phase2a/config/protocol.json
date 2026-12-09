@@ -1,0 +1,99 @@
+{
+  "title": "Impact of Reduced Frame Budgets on V-JEPA's Temporal Action Recognition Performance",
+  "dataset": "Something-Something V2",
+  "seed": 42,
+  "classes": [
+    {
+      "label": 0,
+      "official_label": 93,
+      "template": "Pushing something from left to right",
+      "contrast": "horizontal direction"
+    },
+    {
+      "label": 1,
+      "official_label": 94,
+      "template": "Pushing something from right to left",
+      "contrast": "horizontal direction"
+    },
+    {
+      "label": 2,
+      "official_label": 45,
+      "template": "Moving something up",
+      "contrast": "vertical direction"
+    },
+    {
+      "label": 3,
+      "official_label": 43,
+      "template": "Moving something down",
+      "contrast": "vertical direction"
+    },
+    {
+      "label": 4,
+      "official_label": 27,
+      "template": "Lifting something up completely without letting it drop down",
+      "contrast": "lift then hold versus lift then release"
+    },
+    {
+      "label": 5,
+      "official_label": 28,
+      "template": "Lifting something up completely, then letting it drop down",
+      "contrast": "lift then hold versus lift then release"
+    }
+  ],
+  "train_per_class": 10,
+  "validation_per_class": 5,
+  "frame_budgets": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "sampling": "numpy.linspace(0, decoded_frame_count - 1, budget, dtype=int64); inclusive endpoints; floor to integer",
+  "short_video_policy": "Keep every selected video. Apply the same inclusive uniform-index rule independently at each budget; indices repeat deterministically when decoded_frame_count < budget. Log all indices and repeated-frame counts. Never pad all budgets to a shared 64-frame sequence.",
+  "encoder": "official V-JEPA 2.1 ViT-B/16 EMA encoder",
+  "resolution": 384,
+  "dtype": "float32",
+  "pooling": "CPU float32 mean of last normalized space-time token features, as in Phase 1",
+  "batch_size": 1,
+  "cpu_threads": 4,
+  "mps_fallback": false,
+  "probe": {
+    "type": "multinomial linear softmax classifier",
+    "standardization": "Fit normalization only on each fitting fold; final normalization uses 60 training examples only.",
+    "objective": "mean cross entropy + (lambda/2) * sum(weight**2); intercept unpenalized",
+    "lambda_grid": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1,
+      1.0
+    ],
+    "inner_folds": 5,
+    "selection": "Mean stratified inner-CV top-1 accuracy; ties prefer the larger lambda. Separate lambda chosen per budget using the same grid and fixed fold assignments.",
+    "optimizer": "CPU float64 LBFGS, strong_wolfe line search, zero initialization",
+    "max_iter": 300,
+    "tolerance_grad": 1e-08,
+    "tolerance_change": 1e-10,
+    "final_evaluation": "30 pilot-validation examples (5/class), after all four probes are selected and frozen; no final-set tuning",
+    "fold_sizes": {
+      "fit_total": 48,
+      "holdout_total": 12,
+      "fit_per_class": 8,
+      "holdout_per_class": 2
+    }
+  },
+  "analysis": {
+    "baseline_frames": 64,
+    "accuracy_loss": "accuracy(64) - accuracy(budget), in percentage points; retain negative values",
+    "bootstrap_replicates": 5000,
+    "bootstrap": "Paired and stratified by validation class; same resampled video IDs across budgets, seed 42",
+    "failure_contrasts": "Compare per-video predictions across budgets. Review clips correct at 64 but wrong at lower budgets. Report timestamp gaps/repeats without treating them as proof an event was missed.",
+    "scope": "Exploratory 90-video nested pilot; 30 validation examples; unused validation reserved for later confirmation. No proposed sampling method."
+  },
+  "experiment": "Phase 2A",
+  "expected_videos": 90,
+  "expected_embeddings": 360,
+  "device": "mps",
+  "selection": "Nested uniform sample without replacement from the frozen Phase 2 subset; seed 42; numeric ID order; class then train/validation order",
+  "confirmation_policy": "Unused 90 official-validation IDs are reserved: no pilot embedding extraction, predictions, metrics, qualitative review or sampling-algorithm development uses their outcomes."
+}

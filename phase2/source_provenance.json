@@ -1,0 +1,248 @@
+{
+  "official_annotations_url": "https://softwarecenter.qualcomm.com/api/download/software/dataset/AIDataset/Something-Something-V2/20bn-something-something-download-package-labels.zip",
+  "official_video_access": "HTTP 403 on public download URL at time of attempt",
+  "video_mirror": "morpheushoc/something-something-v2",
+  "revision": "bc4a6e2b1c32e0b3608baf1d1a837b582f0057a8",
+  "parts": [
+    {
+      "type": "file",
+      "oid": "16973e4cdded78270f684f5b4eda001053a5958a",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "df05cdf88f3c6801ee2afcaa0869996eba86aa7b432633bc98d442d69fc18a0a",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "d000f68903250fc03512591a89871495f2e1e129866176bffe9ad3c2e93cff64",
+      "path": "videos/20bn-something-something-v2-00"
+    },
+    {
+      "type": "file",
+      "oid": "5c71ee3598f2f27e324c0e5d6edfe342f9337909",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "ebf3ef54d2fe70cbfeb1cf1bc157eca994c735623d5e94e6d9fb724b288c060e",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "099a901dc8300fb6b3c5c0c22ecef8b028b6db572ce2d517ff67deb32bebfc83",
+      "path": "videos/20bn-something-something-v2-01"
+    },
+    {
+      "type": "file",
+      "oid": "12615a1a9e6e12ef02171704aaa7c23c427d385c",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "eca075e00aad50ed0ab23d632faff874bf4e96721caff2bec1c94be4662ba9d4",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "849dbf1e74f5d519793aaaec75eb1067ca681292bd174ddf1b57d880f2de509d",
+      "path": "videos/20bn-something-something-v2-02"
+    },
+    {
+      "type": "file",
+      "oid": "0ad54bec2172efe7156b8d6eaf9389c3650a55ea",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "c2aa754aa7f77cd27664e04f9d6c18eaca0ffe8e59372e42ceb6c63194825717",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "2451eb9a717f8e60baa06e6d706ff32122a82688de31c840fdff402b8098828e",
+      "path": "videos/20bn-something-something-v2-03"
+    },
+    {
+      "type": "file",
+      "oid": "7385967f82a9c81b24d5d77f595ea0e3512a5952",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "a49abeaeb772154b1701a4e08ef1fd4f68cad33ed621363fed22b0a1b8f5db6d",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "e75705cddfd220ee3d922da405b716abba8522961c933df981f787e961ca48db",
+      "path": "videos/20bn-something-something-v2-04"
+    },
+    {
+      "type": "file",
+      "oid": "5f50260304d4a30b95c12c7bdc091873850b5323",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "e23ec013844d670f987ba659bc4df0d8ff4e94619e92f0a738902d74fdbbd134",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "1648a839cea10dd7cf5686bba5c99cae35ed9948feb0282482765a2c099be085",
+      "path": "videos/20bn-something-something-v2-05"
+    },
+    {
+      "type": "file",
+      "oid": "2eb36ae56bb778f38f7f0f3664abc1a9c046f293",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "8978f686c32223670d87495e2a1ddd6c68a509f96025c1efd15cf3177e66b5cd",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "77c3eca8f322905306f80b2f45eb234a2186204844c591374bc6d01a7ef5e719",
+      "path": "videos/20bn-something-something-v2-06"
+    },
+    {
+      "type": "file",
+      "oid": "0d03e2004405f24e50da044ee34fdc7522e595fe",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "c87e02e848619e2f649b982829f185b3fbb4fe7a3d00499f6d18b2f6cc4d1d14",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "a64818e0e8027abc2f9e4139fa8f0bbfca5e28315b087e7c7ba529f066470a65",
+      "path": "videos/20bn-something-something-v2-07"
+    },
+    {
+      "type": "file",
+      "oid": "2f0cae6083acbc088c8d654c0ec8dc109b301ef9",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "f5daa981a47d88cc3c175b802cced758b1152c59f939ef4269128945c9d8019c",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "9521c8c867b7ab5e32a50f0b88e2ce203396accbacdf3895fd95ed19b2ff085e",
+      "path": "videos/20bn-something-something-v2-08"
+    },
+    {
+      "type": "file",
+      "oid": "ac5ede050210d4d40c2ad8af9cbbd873f1727f2d",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "7b22194e9822fe7d334876fac0fdb181ff641e02e1cd3435c07403d56188c935",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "803560fd8dcb707d7cfa23aeae472f12d9286d1674d3e39f0e005aa6b31ce1f9",
+      "path": "videos/20bn-something-something-v2-09"
+    },
+    {
+      "type": "file",
+      "oid": "53b10545166c256eeac21f50b0a1858e6c47d386",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "a9c3c754cf372c0d8a17429fe1072e805824f9bbf9da7b11b726246a41523307",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "df48c897376c8880b1461c2565bd083683ea816b99c807994b9f669b9564e07c",
+      "path": "videos/20bn-something-something-v2-10"
+    },
+    {
+      "type": "file",
+      "oid": "311159f0e59cc452e525314b822454cf3b298076",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "e90dca19b8c0f7c528b21863fb980ad1fa80503fa8751006ce108603f3cfed0c",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "34892ca0653ef1e61f04f5b943ae1912872fd693eea6976046d0df40dc976911",
+      "path": "videos/20bn-something-something-v2-11"
+    },
+    {
+      "type": "file",
+      "oid": "16c23a329422d6934cccacc3d3451c0384cca66c",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "4760e45e36b97a35ae07dfb1fde40d0d08b52b8b2aafe38c80ed565e3007fc44",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "7096250b06bb1cd65c58388307c8f0a449b6a3d0fc1761a3aa32d0479d2292cc",
+      "path": "videos/20bn-something-something-v2-12"
+    },
+    {
+      "type": "file",
+      "oid": "0a5564b7a0a2021b5249c04b270328545c890d37",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "ba9d3ab80bb4cf294944b910ba7f9303bc3affe583e505a5689a55fe16842c92",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "0153a9ec540c481ff477dfba743be6ff5173e06fe9cbb57675123b118819dd8f",
+      "path": "videos/20bn-something-something-v2-13"
+    },
+    {
+      "type": "file",
+      "oid": "328aee95daa165f0a26f42b49a433aab976679a0",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "8215d7f1f9f5071683efae5734af8b9ad21216e44de3157a40fb8d2b0345713f",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "179d302e38e790e9a6a1f05aa36e227441df1b20f7daf0f28e1fb2912ce8c54b",
+      "path": "videos/20bn-something-something-v2-14"
+    },
+    {
+      "type": "file",
+      "oid": "b4991b487c3f08cc93cc39c750b2bc7f811088db",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "efeef5e703dabb1571cca1a1afa44ac538c17f21a19c823268bf409741bc6164",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "594ff99c25583a9a2bb5a557809325bb74d1a2b14b75c2ec0a22b44fcc6743ea",
+      "path": "videos/20bn-something-something-v2-15"
+    },
+    {
+      "type": "file",
+      "oid": "ae9729b58eb080cd37ae3653e44c0e13dd55c831",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "ecc2093dd0827d2aeab0776293c6a1f3757983e6456ecc9809733503bbde14ed",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "bdafe40f88fb8ba0790d3f6392f363b9879212f448431721173d719e5c3c3a74",
+      "path": "videos/20bn-something-something-v2-16"
+    },
+    {
+      "type": "file",
+      "oid": "e9ab28f769b6bd2ea6ef982491b457cafec84d70",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "c97d33deb8c76838679e0cf8cb0ef0c5465dff6dcee88cf9aade5c949a3c34ce",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "254ac64a2ff1c0c8c73ef78fcbe61dc4eb5d3f15f675c43a0f56bcd110159ed0",
+      "path": "videos/20bn-something-something-v2-17"
+    },
+    {
+      "type": "file",
+      "oid": "8948d76f3ee1f9f1b50d325db52f69d9cce508c0",
+      "size": 1000000000,
+      "lfs": {
+        "oid": "25c20929bcb3fa4a8e974b9c6b2428c5d8ff3165672906af68ebfd3948e9f604",
+        "size": 1000000000,
+        "pointerSize": 135
+      },
+      "xetHash": "accb0a52159801f80a309d116d3de6f8220b7d9cd5297c94ef9c0255a3b81411",
+      "path": "videos/20bn-something-something-v2-18"
+    },
+    {
+      "type": "file",
+      "oid": "2952c0dd76a6834f4425d590b51567680e92064d",
+      "size": 444975475,
+      "lfs": {
+        "oid": "31a2b5eea3881f30d392680b07ab34a8f48ba033f4a899dd050c46fde3e0ba2a",
+        "size": 444975475,
+        "pointerSize": 134
+      },
+      "xetHash": "6c1f45360c10cba4ebb38421cabf535b5be9bb6462041918e1337d3b8cb6ec80",
+      "path": "videos/20bn-something-something-v2-19"
+    }
+  ]
+}

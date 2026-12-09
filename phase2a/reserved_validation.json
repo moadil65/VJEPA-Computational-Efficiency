@@ -1,0 +1,546 @@
+{
+  "purpose": "Later confirmation only; do not use outcomes to develop sampling methods",
+  "parent_subset_sha256": "c72f9341ba24b01e60164806d892374bd93ca0c08fd149e5b59965687a54efb2",
+  "videos": [
+    {
+      "video_id": "23884",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "25680",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "30315",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "70031",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "91009",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "99126",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "111926",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "134989",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "146384",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "175088",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "184986",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "188843",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "196379",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "212972",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "218594",
+      "label": 0,
+      "official_label": 93,
+      "split": "validation"
+    },
+    {
+      "video_id": "6934",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "10436",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "12738",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "54657",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "60467",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "78455",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "98012",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "163792",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "167119",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "180287",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "188257",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "195177",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "200417",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "210472",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "219711",
+      "label": 1,
+      "official_label": 94,
+      "split": "validation"
+    },
+    {
+      "video_id": "475",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "3478",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "51847",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "59142",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "81051",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "85329",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "86088",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "92699",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "106848",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "137210",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "164586",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "176249",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "179043",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "214528",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "215000",
+      "label": 2,
+      "official_label": 45,
+      "split": "validation"
+    },
+    {
+      "video_id": "1282",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "5741",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "20414",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "37437",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "67155",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "75316",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "87615",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "109618",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "116310",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "137353",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "155885",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "180148",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "188682",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "192296",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "211345",
+      "label": 3,
+      "official_label": 43,
+      "split": "validation"
+    },
+    {
+      "video_id": "12276",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "15705",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "25499",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "26992",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "38828",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "53388",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "54662",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "107539",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "116894",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "124285",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "155377",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "158390",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "160208",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "178448",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "209176",
+      "label": 4,
+      "official_label": 27,
+      "split": "validation"
+    },
+    {
+      "video_id": "10925",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "16115",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "16667",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "19489",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "41892",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "46173",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "56924",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "93447",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "114145",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "114335",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "125822",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "135971",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "159341",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "218714",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    },
+    {
+      "video_id": "220385",
+      "label": 5,
+      "official_label": 28,
+      "split": "validation"
+    }
+  ]
+}

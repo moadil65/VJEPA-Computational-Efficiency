@@ -1,0 +1,11 @@
+V-JEPA frame-budget research
+
+The vendored facebookresearch/vjepa2 source is copyright Meta Platforms, Inc.
+and affiliates and retains its original MIT license at vendor/vjepa2/LICENSE.
+Upstream revision: 204698b45b3712590f06245fbfba32d3be539812.
+
+Something-Something V2 source videos, download archives and full annotation
+packages are not distributed. Access the dataset from its publisher under
+its original research-use terms. Split manifests and selected audit metadata
+are retained to describe and reproduce the pilot. Model weights are downloaded
+separately from Meta's published checkpoint URL.

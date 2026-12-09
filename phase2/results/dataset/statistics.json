@@ -1,0 +1,26 @@
+{
+  "fps_counts": {
+    "12.0": 360
+  },
+  "height_counts": {
+    "240": 360
+  },
+  "repetition_by_budget": {
+    "8": {
+      "affected_videos": 0,
+      "total_repeated_positions": 0
+    },
+    "16": {
+      "affected_videos": 3,
+      "total_repeated_positions": 8
+    },
+    "32": {
+      "affected_videos": 78,
+      "total_repeated_positions": 481
+    },
+    "64": {
+      "affected_videos": 336,
+      "total_repeated_positions": 7425
+    }
+  }
+}
